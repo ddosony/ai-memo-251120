@@ -1,0 +1,68 @@
+<testsuites id="" name="" tests="4" failures="4" skipped="0" errors="0" time="6.390937">
+<testsuite name="auto-tag-generation.spec.ts" timestamp="2025-11-20T07:09:32.726Z" hostname="chromium" tests="4" failures="4" skipped="0" time="0.023" errors="0">
+<testcase name="자동 태그 생성 기능 테스트 › 새 메모 생성 시 자동 태그가 생성되는지 확인" classname="auto-tag-generation.spec.ts" time="0.008">
+<failure message="auto-tag-generation.spec.ts:11:7 새 메모 생성 시 자동 태그가 생성되는지 확인" type="FAILURE">
+<![CDATA[  [chromium] › auto-tag-generation.spec.ts:11:7 › 자동 태그 생성 기능 테스트 › 새 메모 생성 시 자동 태그가 생성되는지 확인 ──────
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\masocampus\AppData\Local\ms-playwright\chromium-1181\chrome-win\chrome.exe
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+]]>
+</failure>
+</testcase>
+<testcase name="자동 태그 생성 기능 테스트 › 메모 수정 시 자동 태그가 재생성되는지 확인" classname="auto-tag-generation.spec.ts" time="0.004">
+<failure message="auto-tag-generation.spec.ts:73:7 메모 수정 시 자동 태그가 재생성되는지 확인" type="FAILURE">
+<![CDATA[  [chromium] › auto-tag-generation.spec.ts:73:7 › 자동 태그 생성 기능 테스트 › 메모 수정 시 자동 태그가 재생성되는지 확인 ───────
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\masocampus\AppData\Local\ms-playwright\chromium-1181\chrome-win\chrome.exe
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+]]>
+</failure>
+</testcase>
+<testcase name="자동 태그 생성 기능 테스트 › 기존 메모에 태그가 있는지 확인" classname="auto-tag-generation.spec.ts" time="0.004">
+<failure message="auto-tag-generation.spec.ts:106:7 기존 메모에 태그가 있는지 확인" type="FAILURE">
+<![CDATA[  [chromium] › auto-tag-generation.spec.ts:106:7 › 자동 태그 생성 기능 테스트 › 기존 메모에 태그가 있는지 확인 ─────────────
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\masocampus\AppData\Local\ms-playwright\chromium-1181\chrome-win\chrome.exe
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+]]>
+</failure>
+</testcase>
+<testcase name="자동 태그 생성 기능 테스트 › 검색 기능이 태그를 포함하는지 확인" classname="auto-tag-generation.spec.ts" time="0.007">
+<failure message="auto-tag-generation.spec.ts:140:7 검색 기능이 태그를 포함하는지 확인" type="FAILURE">
+<![CDATA[  [chromium] › auto-tag-generation.spec.ts:140:7 › 자동 태그 생성 기능 테스트 › 검색 기능이 태그를 포함하는지 확인 ───────────
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\masocampus\AppData\Local\ms-playwright\chromium-1181\chrome-win\chrome.exe
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+]]>
+</failure>
+</testcase>
+</testsuite>
+</testsuites>
