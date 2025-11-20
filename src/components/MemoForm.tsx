@@ -33,6 +33,7 @@ export default function MemoForm({
     tags: [],
   })
   const [tagInput, setTagInput] = useState('')
+  const [isGeneratingTags, setIsGeneratingTags] = useState(false)
 
   // 편집 모드일 때 폼 데이터 설정
   useEffect(() => {
@@ -86,6 +87,58 @@ export default function MemoForm({
     if (e.key === 'Enter') {
       e.preventDefault()
       handleAddTag()
+    }
+  }
+
+  const handleGenerateAITags = async () => {
+    if (!formData.content.trim()) {
+      alert('메모 내용을 먼저 입력해주세요.')
+      return
+    }
+
+    if (isGeneratingTags) return
+
+    setIsGeneratingTags(true)
+    try {
+      const response = await fetch('/api/memo-tags', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          title: formData.title,
+          content: formData.content,
+        }),
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.error || '태그 생성에 실패했습니다.')
+      }
+
+      // 생성된 태그를 기존 태그에 추가 (중복 제거)
+      const newTags = data.tags.filter(
+        (tag: string) => !formData.tags.includes(tag)
+      )
+
+      if (newTags.length > 0) {
+        setFormData(prev => ({
+          ...prev,
+          tags: [...prev.tags, ...newTags],
+        }))
+      } else {
+        alert('새로운 태그를 생성할 수 없습니다.')
+      }
+    } catch (error) {
+      console.error('태그 생성 오류:', error)
+      alert(
+        error instanceof Error
+          ? error.message
+          : '태그 생성에 실패했습니다.'
+      )
+    } finally {
+      setIsGeneratingTags(false)
     }
   }
 
@@ -202,9 +255,60 @@ export default function MemoForm({
 
             {/* 태그 */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                태그
-              </label>
+              <div className="flex items-center justify-between mb-2">
+                <label className="block text-sm font-medium text-gray-700">
+                  태그
+                </label>
+                <button
+                  type="button"
+                  onClick={handleGenerateAITags}
+                  disabled={isGeneratingTags || !formData.content.trim()}
+                  className="inline-flex items-center gap-2 px-3 py-1.5 text-sm bg-purple-100 text-purple-700 hover:bg-purple-200 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {isGeneratingTags ? (
+                    <>
+                      <svg
+                        className="animate-spin h-4 w-4"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                      >
+                        <circle
+                          className="opacity-25"
+                          cx="12"
+                          cy="12"
+                          r="10"
+                          stroke="currentColor"
+                          strokeWidth="4"
+                        ></circle>
+                        <path
+                          className="opacity-75"
+                          fill="currentColor"
+                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                        ></path>
+                      </svg>
+                      생성 중...
+                    </>
+                  ) : (
+                    <>
+                      <svg
+                        className="w-4 h-4"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+                        />
+                      </svg>
+                      AI 태그 생성
+                    </>
+                  )}
+                </button>
+              </div>
               <div className="flex gap-2 mb-3">
                 <input
                   type="text"
